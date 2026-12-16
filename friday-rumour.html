@@ -1,0 +1,177 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Friday rumour</title>
+<meta name="claude:search" content="An interactive story simulator set in a fictional Bangladeshi village where a rumour spreads after Friday prayers. The player picks one event per day for six days, sees what five villagers say aloud and what they privately think, and reaches one of several endings. Illustrated dusk village scene in rickshaw-art colours. Also a social simulation, narrative game or rumour simulator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08282d);--ink:light-dark(#0b3338,#eef8f4);--soft:light-dark(#47666a,#a9c8c8);--field:light-dark(#d9f3ee,#0e3b41);--line:light-dark(#a9d6cf,#25595f);--hot:light-dark(#c2125f,#ff6fa5);--sun:#ffc928}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Hind Siliguri',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:27px}h3{font-size:20px}p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end;justify-content:space-between;padding-block:20px 16px}
+.top p{margin:0;max-width:56ch;color:var(--soft)}
+#scene{display:block;width:100%;height:clamp(290px,40vw,500px);background:#f58a5b}
+.who{cursor:pointer;outline:none}.who .ring{opacity:0}.who.on .ring,.who:focus-visible .ring{opacity:1}
+.cr{transition:transform 1.1s ease,fill .8s}
+.status{background:#0a4a50;color:#fff;padding-block:14px}
+.status .in{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:center}
+.status b{font:700 22px 'Baloo Da 2',sans-serif}
+.meter{height:14px;border-radius:7px;background:#06343a;overflow:hidden}.meter i{display:block;height:100%;background:var(--sun);transition:width .8s}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#now{scroll-margin-top:16px}#now h2{margin-bottom:10px}
+blockquote{margin:0 0 12px;padding:0;font-weight:500}blockquote span{color:var(--soft);font-weight:400}
+.rel{background:var(--field);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 20px}
+.ev button{text-align:start;background:var(--field);border:0;border-radius:10px;padding:11px 14px;line-height:1.3;font-weight:500}
+.ev button:hover{background:var(--line)}.ev.press button{box-shadow:inset 0 -3px var(--hot)}.ev.open button{box-shadow:inset 0 -3px light-dark(#0b8c7c,#3fd0b8)}
+.ev button:disabled{opacity:.45;cursor:default;text-decoration:line-through}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.tabs button{border:2px solid var(--line);background:none;border-radius:22px;padding:4px 14px;font-weight:600}
+.tabs button[aria-pressed=true]{background:#c2125f;border-color:#c2125f;color:#fff}
+#person .role{color:var(--soft);margin:4px 0 16px}
+.say{background:#ffc928;color:#2b2100;border-radius:16px 16px 16px 3px;padding:13px 17px;margin-bottom:10px}
+.think{background:#0a4a50;color:#fff;border-radius:16px 16px 3px 16px;padding:13px 17px;margin:0 0 18px 8%}
+.say small,.think small{display:block;font-size:14px;font-weight:600}
+.row{margin-bottom:12px}.row div:first-child{display:flex;justify-content:space-between;gap:12px}
+.row .bar{height:10px;border-radius:5px;background:var(--field);overflow:hidden}.row i{display:block;height:100%;background:var(--hot);transition:width .8s}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.act button{border:2px solid var(--ink);background:none;border-radius:10px;padding:6px 16px;font-weight:600}.act button:disabled{opacity:.4;cursor:default}
+.about{background:var(--field)}.about .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 56px}.about h3{margin-bottom:6px}
+#end h3{margin:16px 0 6px}#end ul{padding-left:20px;margin:0 0 14px}#end li{margin-bottom:6px}
+@media(max-width:780px){.cols,.about .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.ev{grid-template-columns:minmax(0,1fr)}.status .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header class="band top"><div class="in" style="width:100%;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end;justify-content:space-between">
+<h1>The Friday rumour</h1><p>They say the Hindu schoolteacher insulted the Prophet. Nobody can name who heard it. You decide what happens next, one event a day, until Friday comes round again.</p></div></header>
+<svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="group" aria-label="The village at dusk. Choose a villager to hear them."></svg>
+<div class="band status"><div class="in"><b id="day"></b><div><div id="heatT"></div><div class="meter"><i id="heat"></i></div></div></div></div>
+<main class="band"><div class="in cols">
+<section><div id="now" aria-live="polite"></div><div id="events"></div><div class="act"><button id="undo">Undo last day</button><button id="reset">Start again</button></div></section>
+<section><h2>Listen to someone</h2><div class="tabs" id="tabs"></div><div id="person"></div></section>
+</div></main>
+<footer class="band about"><div class="in">
+<div><h3>What this is modelling</h3><p>The same person can be fooled through religion, use it on someone else, and find in it the reason to stop. Watch the gap between what people say and what they think, and what sits underneath it: a debt, a donation, a plot of land, a friendship.</p></div>
+<div><h3>What it isn’t</h3><p>The village and everyone in it are invented. They are five people, not a portrait of all Bengali Muslims. The starting point is Ahmed Sofa’s essay <cite>Bangali Musalmaner Mon</cite>, which blamed a ruling class cut off from ordinary people. The numbers are story rules, not measurements.</p></div>
+</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),cl=x=>Math.max(0,Math.min(100,Math.round(x)));
+const P={
+rahim:{n:'Rahim',bn:'রহিম',x:395,role:'Sharecropper. He can’t read, but he knows every debt and boundary in the village by heart.',nl:'Ready to speak up'},
+salma:{n:'Salma',bn:'সালমা',x:490,role:'Rahim’s daughter. She sews in a Gazipur garment factory, and is home on leave this week.',nl:'Ready to speak up'},
+karim:{n:'Maulana Karim',bn:'মাওলানা করিম',x:590,role:'Imam. His faith is sincere. His salary comes from the chairman’s donations.',nl:'Ready to speak up'},
+mollah:{n:'Chairman Mollah',bn:'চেয়ারম্যান মোল্লা',x:695,role:'Union chairman. He prays mostly when there are cameras, and wants the roadside plot.',nl:'Pushing the rumour'},
+nirmal:{n:'Nirmal',bn:'নির্মল',x:815,role:'Schoolteacher, Hindu, and Rahim’s friend of forty years. He owns the roadside plot.',nl:'Ready to stay'}};
+const start=()=>({v:40,ev:0,paid:false,b:{rahim:45,salma:15,karim:42,mollah:0,nirmal:0},n:{rahim:25,salma:50,karim:30,mollah:78,nirmal:62},log:[]});
+const E={
+loan:{k:'press',t:'The chairman calls in Rahim’s loan',d:{v:3,b:{rahim:12},n:{rahim:-20}},r:['cover','Mollah calls it a question of loyalty to the faith. It’s a question of 40,000 taka.'],
+ x:s=>s.paid?'Mollah’s man arrives for the money. Rahim shows him the stamped receipt and goes on mending his net.':'Mollah’s man sits down without being asked. The whole loan is due by Friday, unless Rahim is “seen standing with his community.”',q:s=>s.paid?['Rahim','Count it again if you like. I have counted it every night for two years.']:['Rahim','Tell him I’ll be there on Friday. Tell him I was always going to be there.']},
+donate:{k:'press',t:'A new mosque roof is pledged',d:{v:4,b:{karim:8},n:{karim:-20,mollah:8}},r:['cover','A real need, met by a man who expects something back.'],
+ x:()=>'The old tin has leaked on the back rows for three monsoons. Mollah pledges a concrete roof in front of everyone, then asks what the next sermon will be about.',q:()=>['Karim','May God reward the giver. We’ll speak about the sermon, Chairman sahib. Not here.']},
+video:{k:'press',t:'A video clip goes round on phones',d:{v:13,b:{rahim:12,salma:5,karim:7},n:{nirmal:-8}},r:['believed','People are truly hurt by what they see. The clip is from somewhere else.'],
+ x:()=>'Forty seconds, no date, shouting, a burning effigy. By evening half the bazaar believes it happened two villages away. The shop signs in it aren’t even in Bangla.',q:()=>['A boy at the tea stall','My cousin sent it. Why would my cousin lie?']},
+stone:{k:'press',t:'A stone breaks Nirmal’s window',d:{v:2,b:{rahim:-6,karim:-5},n:{nirmal:-24,karim:9,salma:8}},r:['cover','Whoever threw it will say it was for the faith. He threw it at night.'],
+ x:()=>'It lands on the desk where Nirmal marks homework. In the morning three former pupils, all Muslim, come to sweep up the glass. They leave before the bazaar opens.',q:()=>['Nirmal','I taught that arm to write. I don’t know whose it is, but I taught it.']},
+offer:{k:'press',t:'Mollah offers to buy Nirmal’s land',d:{v:-3,ev:1,b:{rahim:-14,salma:-8,karim:-8},n:{nirmal:-16}},r:['cover','The offer is “for his safety”. The price is a third of what the land is worth.'],
+ x:()=>'He comes with sweets and a typed paper. Word of the price travels faster than he would like, because the typist drinks tea like everyone else.',q:()=>['Mollah','I’m thinking only of your family, Master-moshai. Feelings are so high.']},
+rival:{k:'press',t:'A rival candidate joins in',d:{v:11,b:{rahim:4},n:{mollah:8,karim:-6}},r:['cover','Two men now compete to be the most offended.'],
+ x:()=>'Mollah’s opponent holds his own meeting and asks why the chairman has been so slow to defend the faith. Neither man mentions the road, the clinic or the price of urea.',q:()=>['Rahim','Last election he came about the clinic. Where is the clinic?']},
+oath:{k:'press',t:'Rahim swears falsely in a boundary quarrel',d:{v:5,b:{rahim:5},n:{rahim:12,karim:-5}},r:['used','Today the sharecropper is the one using it.'],
+ x:()=>'Rahim’s neighbour has the better claim to a strip of paddy. So Rahim offers to swear by the mosque, loudly, with people watching. The neighbour backs down. Nobody wants to be the man who doubted an oath.',q:()=>['Rahim, later','It was only two hands wide.']},
+deed:{k:'open',t:'Nirmal reads Rahim’s deed to him',d:{v:-4,ev:1,b:{rahim:-24},n:{rahim:16,nirmal:6}},r:['absent','Friendship and a pair of reading glasses.'],
+ x:()=>'Rahim brings the paper he’s been told to sign, folded very small. It isn’t a loan extension. It hands over his homestead. Nirmal reads it twice, then a third time, aloud.',q:()=>['Rahim','Forty years you’ve read me my letters. You never once read me a lie.']},
+call:{k:'open',t:'Salma asks who actually heard it',d:{v:-5,ev:1,b:{rahim:-14,karim:-5},n:{salma:16,rahim:8}},r:['check','She quotes her grandmother: repeating what you haven’t seen is its own sin.'],
+ x:()=>'She goes door to door with one question. Each person heard it from someone else. She writes the names in the back of her wage book until the arrows make a circle.',q:()=>['Salma','Eleven people, Abba. Not one of them heard him. They heard each other.']},
+witness:{k:'open',t:'Karim opens the Qur’an at 49:6',d:{v:-8,b:{karim:-22,rahim:-8},n:{karim:22}},r:['check','The verse tells believers to verify news before acting on it, in case they harm people in ignorance.'],
+ x:()=>'He’s known the verse since he was nine. Tonight he reads it as though it were addressed to him, which he has always told others is the way to read it.',q:()=>['Karim','Verify. It doesn’t say: verify, unless the man paying for the roof is in a hurry.']},
+flood:{k:'open',t:'The embankment breaks',d:{v:-14,b:{rahim:-10,salma:-4,karim:-6},n:{nirmal:14,rahim:5,mollah:-10}},r:['absent','Nobody asks whose hands are passing the sandbags.'],
+ x:()=>'At two in the morning the river comes through by the school. Nirmal has the only key to the upper floor. By dawn sixty people are sleeping in his classrooms.',q:()=>['Nirmal','Take off your shoes, please. Flood or no flood, I’ve just had the floor washed.']},
+wages:{k:'open',t:'Salma pays off her father’s debt',d:{v:-3,paid:true,b:{rahim:-8},n:{rahim:30,salma:-6,mollah:-8}},r:['absent','Two years of overtime does what no speech could.'],
+ x:()=>'She puts the money on the mat between them. It was meant for her own sewing shop. Rahim doesn’t thank her, because he can’t speak, and she doesn’t pretend that it’s fine.',q:()=>['Salma','Now you can say what you think, Abba. That’s what I bought.']},
+trace:{k:'open',t:'The rumour is traced to its source',d:{v:-12,ev:1,b:{rahim:-10,karim:-12,salma:-5},n:{mollah:-18,karim:6}},r:['cover','The first man to say it was the chairman’s nephew. He wasn’t at prayers.'],
+ x:s=>s.ev>0?'With what people already know, it takes one afternoon. The barber remembers who said it first, and that he was asked to repeat it.':'The barber remembers who said it first. He tells two people and asks them both to forget his name.',q:()=>['The barber','I cut hair. I hear everything. I’m only ever asked about hair.']}
+};
+function voice(s,p){const b=s.b[p],n=s.n[p];
+if(p=='rahim')return b>=55?['A man who insults the Prophet has no place among us.',s.paid?'I didn’t hear him say it. But the whole bazaar can’t be wrong. Can it?':'I didn’t hear him say it. But everyone says so, and I owe money to the loudest of them.','fear']:n<45?['I don’t know anything. I was in the back row.',s.paid?'Nirmal taught my daughter to read. Why is it so hard to say one sentence?':'Nirmal taught my daughter to read. If I say so, Mollah wants his money by nightfall.',s.paid?'fear of standing alone':'debt']:['Who heard him? Bring me one man who heard him with his own ears.','My knees are shaking. Let them think it’s my age.','friendship'];
+if(p=='salma')return b>=40?['I don’t know, Abba. People are very upset.','At the factory a rumour once emptied a whole floor. This feels the same. I can’t prove it.','doubt']:n<50?['I’m going back to Gazipur on Saturday. Leave me out of it.','I paid for this roof, and I still have to lower my voice under it.','exhaustion']:['Ask one question: who gets the land if he leaves?','They’ll say the city ruined me. Let them. Sir gave me my first book.','gratitude, and anger'];
+if(p=='karim')return b>=52?['If this is true it is a grave matter, and the faithful are right to be hurt.','If it’s true. I keep saying “if” more quietly each time.','faith, and the crowd']:n<48?['Let us all be patient and pray for calm.','That wasn’t an answer, and God knows it. But he pays for my children’s rice.','dependence on donations']:['Bring the witness to me. If there isn’t one, the sin is ours, not his.','If I lose this post I’ll teach children under a tree. The Prophet, peace be upon him, had less.','faith'];
+if(p=='mollah')return n>=75?['I ask nothing for myself. I’m only protecting the honour of our faith.','Four bighas, right on the road. There’ll be shops there by winter.','land, and the election']:n>=50?['I’ve always called for a peaceful solution.','Someone has been talking. Slow down. Let the others shout.','calculation']:['I said from the start that we should wait for the facts.','Let it cool. There’ll be another Friday.','self-preservation'];
+return n>=58?['School opens at nine, as usual.','I was born in this house. I’ll be frightened in it if I must, but I’ll be in it.','belonging']:n>=32?['We may visit my sister in Barasat for a few days.','One packs a small bag so that it doesn’t look like leaving.','fear']:['Please water the tulsi. We won’t be long.','My father said the same thing in 1964. I remember how long it was.','fear, and memory'];}
+let S=start(),hist=[],sel='rahim';
+function step(s,id){s=JSON.parse(JSON.stringify(s));const d=E[id].d,paid=s.paid;
+ if(!(id=='loan'&&paid)){s.v+=d.v;for(const k in d.b||{})s.b[k]=cl(s.b[k]+d.b[k]);for(const k in d.n||{})s.n[k]=cl(s.n[k]+d.n[k]);}
+ const text=E[id].x(s),q=E[id].q(s);s.ev+=d.ev||0;if(d.paid)s.paid=true;
+ const v0=s.v;s.v+=(s.n.mollah-20)/8;for(const[k,w]of[['karim',.2],['rahim',.13],['salma',.08]])if(s.n[k]>=48)s.v+=(s.b[k]-50)*w;
+ s.v=cl(s.v);for(const[k,w]of[['rahim',.14],['karim',.08],['salma',.04]])s.b[k]=cl(s.b[k]+(s.v-s.b[k])*w);
+ s.n.nirmal=cl(s.n.nirmal+(42-s.v)/7);s.log.push({id,text,q,v:s.v});return s;}
+function ending(s){const imam=s.n.karim>=48&&s.b.karim<45,ra=s.n.rahim>=45&&s.b.rahim<50,o=[];let t,x;
+ if(s.v>=62){t=imam||ra?'The crowd comes, and someone stands in the way':'The crowd comes';x=imam||ra?'After prayers a crowd walks to the schoolteacher’s house. '+(imam?'Karim gets there first and sits down on the step. ':'')+(ra?'Rahim stands at the gate with a sickle he forgot he was holding, and puts it down. ':'')+'It is enough for that afternoon. No one can say if it’s enough for the next one.':'After prayers a crowd walks to the schoolteacher’s house. The family had left by the back path at noon. The house is emptied by sunset. Most of those who went will say they only went to watch.';}
+ else if(s.n.nirmal<30){t='Nothing happened';x='That is what everyone says afterwards. There was no crowd. The schoolteacher sold up and left on the early bus, and the price was never discussed. The school has no maths teacher now.';}
+ else if(s.v<32){t='The rumour dies';x=imam?'Karim asks from the pulpit for anyone who heard the insult to stand. He waits a full minute. Nobody does. On Saturday the school opens at nine.':'By Friday people are talking about the price of onions. Nobody apologises to Nirmal. On Saturday the school opens at nine.';}
+ else{t='It goes quiet, not away';x='Friday passes. People greet Nirmal a little too warmly, or cross the road. The rumour isn’t believed, exactly, and it isn’t withdrawn. Mollah’s typed paper is still in its drawer.';}
+ o.push(s.paid?'Rahim owed nothing by the end, so his silence or his voice was his own.':'Rahim went into Friday still in debt to the man behind the rumour.');
+ o.push(imam?'Karim’s faith gave him the means to stop it.':'Karim had the verse and never used it from the pulpit.');
+ o.push(s.ev>=2?'Enough people had seen proof of who gained from it.':'Few people ever learned who stood to gain.');return{t,x,o};}
+const R={cover:'Used as cover',believed:'Sincerely believed',used:'Used by the poor man too',check:'Used as a check',absent:'Not involved'};
+const days=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
+// scene
+const fig=(p,i)=>{const c={rahim:['#e9e2cf','#2b7fa3','#7b4a2c'],salma:['#e0307a','#8a1450','#8a5535'],karim:['#fff','#e6efe9','#8a5535'],mollah:['#17413f','#f4f1e6','#94613d'],nirmal:['#f2b63c','#fffaf0','#84502f']}[p],w=p=='mollah'?25:p=='rahim'?17:20;
+return `<g class="who" data-p="${p}" tabindex="0" role="button" aria-label="${P[p].n}" transform="translate(${P[p].x} ${i%2?440:452})"><ellipse class="ring" rx="46" ry="13" fill="#ffc928"/><ellipse cx="16" cy="2" rx="36" ry="8" fill="#0a3b33" opacity=".45"/>
+<path d="M${-w} -52Q${-w-3} -20 ${-w+1} 0H${w-1}Q${w+3} -20 ${w} -52Z" fill="${c[1]}"/><path d="M${-w-3} -92Q0 -110 ${w+3} -92L${w+2} -38H${-w-2}Z" fill="${c[0]}"/><path d="M4 -102Q${w+3} -100 ${w+3} -92L${w+2} -38H8Z" fill="#06222e" opacity=".16"/>
+<path d="M${-w-1} -90Q${-w-12} -66 ${-w-5} -46M${w+1} -90Q${w+12} -66 ${w+5} -46" stroke="${c[0]}" stroke-width="10" stroke-linecap="round" fill="none"/>
+${p=='salma'?'<path d="M-17 -118Q-19 -143 0 -143Q19 -143 17 -118Q22 -98 16 -88H-16Q-22 -98 -17 -118Z" fill="#a51b5c"/>':''}
+<ellipse cy="-119" rx="13" ry="16" fill="${c[2]}"/><path d="M3 -134Q14 -130 13 -117Q12 -106 3 -103Z" fill="#2a1208" opacity=".2"/><circle cx="-5" cy="-120" r="1.7" fill="#1b0d06"/><circle cx="5" cy="-120" r="1.7" fill="#1b0d06"/>
+${p=='karim'?'<path d="M-13 -115Q-12 -92 0 -90Q12 -92 13 -115Q0 -104 -13 -115Z" fill="#33302d"/><path d="M-13 -126Q-12 -141 0 -141Q12 -141 13 -126Z" fill="#fff"/>':p=='salma'?'':p=='mollah'?'<path d="M-14 -126L-11 -142H11L14 -126Z" fill="#111"/><path d="M-7 -111Q0 -116 7 -111" stroke="#1b0d06" stroke-width="3" fill="none"/>':p=='nirmal'?'<path d="M-13 -122Q-14 -138 0 -137Q14 -138 13 -122Q6 -131 -13 -122Z" fill="#d9d9d6"/><path d="M-10 -120h8M2 -120h8M-2 -120h4" stroke="#111" stroke-width="2"/><rect x="-31" y="-58" width="17" height="22" fill="#c2125f"/>':'<path d="M-14 -122Q-15 -139 0 -138Q15 -139 14 -122Q0 -130 -14 -122Z" fill="#d33c3c"/><path d="M13 -124l11 12-5 4-8 -10Z" fill="#a82a2a"/>'}
+<text y="27" text-anchor="middle" font-family="Baloo Da 2,sans-serif" font-weight="700" font-size="22" fill="#fff" stroke="#0a3b33" stroke-width="5" paint-order="stroke">${P[p].n.split(' ').pop()}</text></g>`};
+const palm=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${c}" stroke-linecap="round"><path d="M0 0Q12 -70 4 -140" stroke-width="9"/><path d="M4 -140Q-30 -165 -58 -128M4 -140Q-18 -186 -50 -176M4 -140Q10 -190 42 -184M4 -140Q40 -166 64 -126M4 -140Q-12 -130 -24 -98M4 -140Q28 -130 32 -98" stroke-width="11"/></g>`;
+const rnd=i=>{const a=Math.sin(i*91.7)*9999;return a-Math.floor(a)};
+$('scene').innerHTML=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c2346f"/><stop offset="1" stop-color="#ffb04a"/></linearGradient><linearGradient id="wat" x2="0" y2="1"><stop stop-color="#f3895c"/><stop offset="1" stop-color="#0f6a70"/></linearGradient></defs>
+<rect width="1200" height="520" fill="url(#sky)"/><circle cx="330" cy="190" r="58" fill="#ffe27a"/>
+<path d="M0 262Q160 226 330 254T700 244T1200 256V340H0Z" fill="#c45a63"/>${[40,130,230,880,1010,1120].map((x,i)=>palm(x,290,.62+i%3*.1,'#8f3f5c')).join('')}
+<path d="M0 290Q300 268 600 284T1200 280V520H0Z" fill="#2f8f63"/><path d="M0 318Q300 300 620 314T1200 308V520H0Z" fill="#1f7a58"/>
+${[0,1,2].map(i=>`<path d="M${-20} ${306+i*9}Q120 ${292+i*9} 260 ${304+i*9}" stroke="#8fce6a" stroke-width="3" fill="none"/>`).join('')}
+<g><rect x="520" y="196" width="170" height="126" fill="#f5fbf4"/><rect x="625" y="196" width="65" height="126" fill="#b9d9d0"/><path d="M550 196Q546 140 605 112Q664 140 660 196Z" fill="#12a594"/><path d="M605 112Q664 140 660 196H622Q632 148 605 112Z" fill="#0b7a6e"/><path d="M605 112V90" stroke="#ffc928" stroke-width="5"/><rect x="484" y="128" width="30" height="194" fill="#f5fbf4"/><rect x="502" y="128" width="12" height="194" fill="#b9d9d0"/><path d="M480 128Q482 98 499 84Q516 98 518 128Z" fill="#12a594"/>${[540,588,642].map(x=>`<path d="M${x} 322V264Q${x+17} 236 ${x+34} 264V322Z" fill="#0b5a58"/>`).join('')}</g>
+<g><path d="M290 326V262H420V326Z" fill="#7a3b2a"/><path d="M276 264L296 234H416L434 264Z" fill="#f0c23b"/>${[0,1,2,3].map(i=>`<path d="M${296+i*34} 234h17l-3 30h-19Z" fill="#d81f69"/>`).join('')}<rect x="298" y="292" width="114" height="8" fill="#f0c23b"/><path d="M330 292v-12q10 -8 20 0v12Z" fill="#cfd8d8"/><text x="355" y="319" font-size="18" font-weight="700" text-anchor="middle" fill="#ffe9b0" font-family="Baloo Da 2,sans-serif">চা</text></g>
+<g><path d="M790 326V244H930V326Z" fill="#f2d5a6"/><path d="M880 244H930V326H880Z" fill="#cf9f6c"/><path d="M770 248L806 196H914L950 248Z" fill="#b5482f"/><path d="M880 196H914L950 248H892Z" fill="#8a3122"/><rect x="842" y="270" width="28" height="56" fill="#33586b"/><rect x="802" y="268" width="26" height="24" fill="#ffd95a"/><rect x="892" y="268" width="24" height="24" fill="#ffd95a"/><path d="M948 330v-16h24v16Z" fill="#e88b4a"/><path d="M960 314q-16 -16 -4 -28q2 10 4 8q4 -14 10 -6q8 14 -10 26Z" fill="#3fae5c"/></g>
+${palm(735,330,1,'#16503f')}${palm(1040,360,1.3,'#12483a')}${palm(170,370,1.4,'#12483a')}
+<path d="M0 372Q300 336 620 350T1200 352V520H0Z" fill="#d99a5b"/><path d="M0 396Q320 360 640 380T1200 380V520H0Z" fill="#c98549"/>
+<g id="crowd">${Array.from({length:36},(_,i)=>`<g class="cr"><ellipse cx="4" cy="1" rx="9" ry="3" fill="#5e3517" opacity=".5"/><path d="M-7 0L-6 -22Q0 -29 6 -22L7 0Z"/><circle cy="-31" r="5.5" fill="#6d4028"/></g>`).join('')}</g>
+<path d="M0 506Q200 478 420 496T820 498T1200 486V520H0Z" fill="url(#wat)"/>${Object.keys(P).map(fig).join('')}`;
+function pick(p){sel=p;draw()}
+for(const g of document.querySelectorAll('.who')){g.onclick=()=>pick(g.dataset.p);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(g.dataset.p)}}}
+$('tabs').innerHTML=Object.keys(P).map(p=>`<button id="tab-${p}" data-p="${p}">${P[p].n}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.p)};
+const bar=(l,v)=>`<div class="row"><div><span>${l}</span><b>${v}</b></div><div class="bar"><i style="width:${v}%"></i></div></div>`;
+function draw(){
+ const d=S.log.length,over=d>=6,last=S.log[d-1];
+ $('day').textContent=over?'Friday again':days[d]+(d==5?', the last day':'');
+ $('heat').style.width=S.v+'%';$('heatT').textContent=`${Math.round(S.v/100*36)} of 36 neighbours believe the rumour`;
+ const bel=Math.round(S.v/100*36);[...$('crowd').children].forEach((g,i)=>{const on=i<bel,r=rnd(i+1),q=rnd(i+50),y=352+q*26,x=on?745+r*215-(q*10):285+r*400;g.style.transform=`translate(${x}px,${y}px)`;g.style.fill=on?'#c2125f':['#0f7d78','#f3e9cf','#2c6fa0'][i%3]});
+ for(const g of document.querySelectorAll('.who'))g.classList.toggle('on',g.dataset.p==sel);
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.p==sel);
+ const V=voice(S,sel),p=P[sel];
+ $('person').innerHTML=`<h3>${p.n} <span lang="bn" style="font-weight:600;color:var(--soft)">${p.bn}</span></h3><p class="role">${p.role}</p><div class="say"><small>Says aloud</small>${V[0]}</div><div class="think"><small>Thinks</small>${V[1]}</div><p><b>Moved by:</b> ${V[2]}</p>`+(sel=='mollah'?'<p>He has never believed the rumour.</p>':sel=='nirmal'?'':bar('Believes the rumour',S.b[sel]))+bar(p.nl,S.n[sel]);
+ const scene=last?`<h2>${E[last.id].t}</h2><p>${last.text}</p><blockquote>“${last.q[1]}” <span>${last.q[0]}</span></blockquote><p class="rel"><b>Religion here: ${R[E[last.id].r[0]].toLowerCase()}.</b> ${last.id=='loan'&&S.paid&&last.text.includes('receipt')?'With no debt, there is nothing to pull on.':E[last.id].r[1]}</p>`:`<h2>It started after prayers</h2><p>Rahim knows the chairman wants Nirmal’s land. He also owes the chairman money. Maulana Karim has been asked to “say something” next Friday.</p>`;
+ if(over){const e=ending(S),c={};S.log.forEach(l=>{const k=E[l.id].r[0];c[k]=(c[k]||0)+1});let m=0,pv=40,big;S.log.forEach(l=>{if(Math.abs(l.v-pv)>=m){m=Math.abs(l.v-pv);big=[l,l.v-pv]}pv=l.v});
+ $('now').innerHTML=`<div id="end"><h2>${e.t}</h2><p>${e.x}</p><h3>Why it went this way</h3><ul>${e.o.map(o=>`<li>${o}</li>`).join('')}<li>The biggest turn was ${big[1]>0?'for the worse':'for the better'}: “${E[big[0].id].t}”.</li></ul><h3>How religion was used, over six days</h3><ul>${Object.keys(c).map(k=>`<li>${R[k]}: ${c[k]}</li>`).join('')}</ul></div><h3>The last day</h3>${scene.replace('<h2>','<p><b>').replace('</h2>','</b></p>')}`;$('events').innerHTML='';}
+ else{$('now').innerHTML=scene;const used=S.log.map(l=>l.id),grp=k=>Object.keys(E).filter(i=>E[i].k==k).map(i=>`<button id="ev-${i}" data-e="${i}" ${used.includes(i)?'disabled':''}>${E[i].t}</button>`).join('');
+ $('events').innerHTML=`<h2 style="margin:22px 0 12px">What happens on ${days[d]}?</h2><h3>Add pressure</h3><div class="ev press">${grp('press')}</div><h3>Make an opening</h3><div class="ev open">${grp('open')}</div>`;}
+ $('undo').disabled=!hist.length;
+}
+const top=()=>$('now').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('events').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;hist.push(S);S=step(S,b.dataset.e);draw();top()};
+$('undo').onclick=()=>{if(hist.length){S=hist.pop();draw();top()}};
+$('reset').onclick=()=>{S=start();hist=[];draw();top()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,hist,sel}));
+const boot=d=>{if(d?.S){S=d.S;hist=d.hist||[];sel=d.sel||sel}draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+
+</body></html>

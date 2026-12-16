@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive stories and simulations exploring social situations, choices, and their consequences.">
+  <title>Social simulations</title>
+  <style>
+    :root { color-scheme: light; --paper: #f8f6ef; --ink: #173f40; --muted: #526969; --line: #d4ddd6; --card: #fffefa; --accent: #ab3155; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    .skip { position: absolute; top: -100px; left: 20px; padding: 10px; background: var(--card); }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(1040px, calc(100% - 40px)); margin: auto; }
+    header { padding: 27px 0; border-bottom: 1px solid var(--line); }
+    .brand { font-size: 16px; font-weight: 700; letter-spacing: .01em; text-decoration: none; }
+    .intro { padding: clamp(44px, 8vw, 90px) 0 44px; }
+    .eyebrow { margin: 0 0 16px; color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { max-width: 17ch; margin: 0 0 20px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 6.2vw, 66px); line-height: 1.08; font-weight: 500; letter-spacing: -.035em; }
+    .intro p:last-child { max-width: 60ch; margin: 0; color: var(--muted); font-size: 18px; }
+    .section-title { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+    .section-title h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    .section-title span { color: var(--muted); font-size: 13px; }
+    article { display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .art { display: flex; align-items: center; justify-content: center; min-height: 300px; padding: 28px; background: #104c4e; color: #fff7e4; }
+    .art svg { display: block; width: 100%; max-width: 340px; height: auto; }
+    .content { padding: clamp(26px, 4vw, 44px); }
+    .meta { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+    h3 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 4vw, 36px); line-height: 1.15; font-weight: 500; }
+    .description { margin: 0 0 24px; color: var(--muted); }
+    .play { display: inline-flex; align-items: center; gap: 20px; min-height: 48px; padding: 10px 18px; border-radius: 6px; background: var(--ink); color: white; font-size: 15px; font-weight: 650; text-decoration: none; }
+    .play:hover { background: #246265; }
+    .note { max-width: 68ch; margin: 24px 0 0; color: var(--muted); font-size: 14px; }
+    footer { margin-top: 64px; padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    @media (max-width: 680px) { article { grid-template-columns: 1fr; } .art { min-height: 210px; padding: 18px; } .art svg { max-width: 280px; } }
+    @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --paper: #132526; --ink: #edf3ed; --muted: #b3c6c0; --line: #365052; --card: #1c3233; --accent: #ffb0c4; } .play { background: #d8eee4; color: #173f40; } .play:hover { background: #b5dfd0; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#simulations">Skip to simulations</a>
+  <header><div class="wrap"><a class="brand" href="./">Social simulations</a></div></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Choices, people, consequences</p>
+      <h1 id="intro-title">Explore how social situations unfold.</h1>
+      <p>Interactive stories and simulations about the decisions people make. Choose what happens, follow different paths, and compare the outcomes.</p>
+    </section>
+    <section id="simulations" aria-labelledby="simulations-title">
+      <div class="section-title"><h2 id="simulations-title">Explore a simulation</h2><span>01 available</span></div>
+      <!-- Add future simulation articles below this one, each linking to its HTML file. -->
+      <article aria-labelledby="friday-title">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#70a7a0" stroke-width="2">
+              <path d="M75 65L180 35L285 75L270 195L100 210Z"/>
+              <path d="M75 65L270 195M100 210L285 75M180 35L100 210" stroke-dasharray="5 7"/>
+            </g>
+            <g fill="#104c4e" stroke="#b8d8c5" stroke-width="2">
+              <circle cx="75" cy="65" r="21"/><circle cx="180" cy="35" r="18"/>
+              <circle cx="285" cy="75" r="22"/><circle cx="270" cy="195" r="19"/>
+              <circle cx="100" cy="210" r="22"/>
+            </g>
+            <path d="M119 96Q119 84 131 84H232Q244 84 244 96V144Q244 156 232 156H164L143 174V156H131Q119 156 119 144Z" fill="#f7c75c"/>
+            <text x="182" y="137" text-anchor="middle" fill="#173f40" font-family="Georgia,serif" font-size="48">?</text>
+          </svg>
+        </div>
+        <div class="content">
+          <p class="meta">Interactive story · Five villagers · Six days</p>
+          <h3 id="friday-title">The Friday rumour</h3>
+          <p class="description">A rumour spreads through a fictional Bangladeshi village. Explore how trust, pressure, friendship, and self-interest shape what happens next.</p>
+          <a class="play" href="friday-rumour.html">Start the simulation <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <p class="note">Replay a situation with different choices to see how the outcome changes. Each simulation explains its own setting and assumptions.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">A growing collection of social situations to explore.</div></footer>
+</body>
+</html>
