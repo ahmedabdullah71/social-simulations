@@ -24,6 +24,7 @@
     .section-title h2 { margin: 0; font-size: 15px; font-weight: 650; }
     .section-title span { color: var(--muted); font-size: 13px; }
     article { display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    article + article { margin-top: 22px; }
     .art { display: flex; align-items: center; justify-content: center; min-height: 300px; padding: 28px; background: #104c4e; color: #fff7e4; }
     .art svg { display: block; width: 100%; max-width: 340px; height: auto; }
     .content { padding: clamp(26px, 4vw, 44px); }
@@ -48,7 +49,7 @@
       <p>Interactive stories and simulations about the decisions people make. Choose what happens, follow different paths, and compare the outcomes.</p>
     </section>
     <section id="simulations" aria-labelledby="simulations-title">
-      <div class="section-title"><h2 id="simulations-title">Explore a simulation</h2><span>01 available</span></div>
+      <div class="section-title"><h2 id="simulations-title">Explore a simulation</h2><span>02 available</span></div>
       <!-- Add future simulation articles below this one, each linking to its HTML file. -->
       <article aria-labelledby="friday-title">
         <div class="art" aria-hidden="true">
@@ -71,6 +72,34 @@
           <h3 id="friday-title">The Friday rumour</h3>
           <p class="description">A rumour spreads through a fictional Bangladeshi village. Explore how trust, pressure, friendship, and self-interest shape what happens next.</p>
           <a class="play" href="friday-rumour.html">Start the simulation <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article aria-labelledby="video-title">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#104c4e" stroke="#b8d8c5" stroke-width="2">
+              <rect x="35" y="40" width="83" height="155" rx="12"/>
+              <rect x="242" y="40" width="83" height="155" rx="12"/>
+            </g>
+            <g fill="none" stroke="#70a7a0" stroke-width="3" stroke-linecap="round">
+              <path d="M66 53H88M273 53H295M54 124H98M54 138H89M54 152H98M261 124H305M261 138H293M261 152H305"/>
+              <path d="M118 98Q180 59 242 98M118 145Q180 184 242 145" stroke-dasharray="5 7"/>
+            </g>
+            <rect x="48" y="72" width="57" height="38" rx="5" fill="#f7c75c"/>
+            <rect x="255" y="72" width="57" height="38" rx="5" fill="#e99fb0"/>
+            <path d="M70 81L87 91L70 101Z" fill="#173f40"/>
+            <path d="M277 81L294 91L277 101Z" fill="#173f40"/>
+            <g fill="#f7c75c">
+              <circle cx="153" cy="208" r="8"/><circle cx="180" cy="199" r="9"/><circle cx="207" cy="208" r="8"/>
+              <path d="M138 237V230Q138 219 153 219Q168 219 168 230V237ZM164 237V225Q164 211 180 211Q196 211 196 225V237ZM192 237V230Q192 219 207 219Q222 219 222 230V237Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="content">
+          <p class="meta">Interactive story · Seven townspeople · One night</p>
+          <h3 id="video-title">Forty seconds of video</h3>
+          <p class="description">A video spreads through a fictional Bangladeshi town. Choose events hour by hour and explore how social media, fear, and decisions in the street shape the night.</p>
+          <a class="play" href="forty-seconds-of-video.html">Start the simulation <span aria-hidden="true">→</span></a>
         </div>
       </article>
       <p class="note">Replay a situation with different choices to see how the outcome changes. Each simulation explains its own setting and assumptions.</p>
